@@ -37,6 +37,34 @@ class RandomQuotesPlugin(BasePlugin):
             }
         ]
 
+    def get_extra_settings_schema(self) -> List[Dict[str, Any]]:
+        return [
+            {
+                "key": "quotes_auto_refresh_seconds",
+                "label": "Quotes Auto-Refresh Interval (Seconds)",
+                "type": "number",
+                "default": 30,
+                "description": "Interval in seconds to auto-rotate random quotes on the storefront.",
+            }
+        ]
+
+    def get_custom_layout_widgets(self) -> List[Dict[str, Any]]:
+        return [
+            {
+                "type": "plugin_widget",
+                "plugin_id": "random_quotes",
+                "widget_id": "random_quotes_widget",
+                "title": "Random Quotes Widget",
+                "description": "Displays inspirational e-commerce & tech quote of the day",
+                "icon": "ti ti-quote",
+            }
+        ]
+
     def on_enable(self, session: Session) -> None:
         """Seed initial quotes when plugin is enabled."""
         seed_initial_quotes_if_empty(session)
+
+    def on_settings_update(self, settings_data: Dict[str, Any], session: Session) -> None:
+        """Hook triggered when public store configuration settings are updated."""
+        pass
+
