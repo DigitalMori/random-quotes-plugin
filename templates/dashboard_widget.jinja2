@@ -1,0 +1,225 @@
+<!-- Random Quotes Plugin Dashboard Widget -->
+<div id="pluginRandomQuotesWidget" class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-xl relative overflow-hidden group hover:border-teal-500/30 transition-all duration-300">
+    <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none group-hover:bg-teal-500/20 transition-all duration-500"></div>
+
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5 relative z-10">
+        <div class="flex items-center gap-3">
+            <div class="p-3 bg-teal-500/10 border border-teal-500/20 rounded-2xl text-teal-400 text-xl shadow-sm">
+                <i class="ti ti-quote"></i>
+            </div>
+            <div>
+                <h2 class="font-['Outfit'] text-xl font-bold text-white flex items-center gap-2">
+                    {{ _('Quote of the Day') if _ else 'Quote of the Day' }}
+                    <span class="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">Plugin</span>
+                </h2>
+                <p class="text-xs text-slate-400">{{ _('Inspiration and wisdom from the Random Quotes plugin') if _ else 'Inspiration and wisdom from the Random Quotes plugin' }}</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <!-- Button: Next Random Quote -->
+            <button type="button" onclick="fetchNewRandomQuote()" id="btnRefreshQuote" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-white/10 text-teal-300 hover:text-teal-200 text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+                <i id="quoteSpinner" class="ti ti-refresh text-sm transition-transform duration-500"></i>
+                <span>{{ _('Next Quote') if _ else 'Next Quote' }}</span>
+            </button>
+
+            <!-- Button: Add New Quote (RBAC Protected) -->
+            <button type="button" onclick="openAddQuoteModal()" data-permission="quotes:manage" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs cursor-pointer transition-all active:scale-95 shadow-md flex items-center gap-1.5 shrink-0">
+                <i class="ti ti-plus text-sm"></i>
+                <span>{{ _('Add Quote') if _ else 'Add Quote' }}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quote Card -->
+    <div class="bg-slate-800/40 border border-white/5 rounded-2xl p-6 relative z-10 flex flex-col gap-3 transition-all">
+        <div class="flex items-start gap-3">
+            <i class="ti ti-quote text-3xl text-teal-400/40 shrink-0 select-none"></i>
+            <p id="quoteText" class="text-slate-200 font-sans text-base leading-relaxed italic font-medium">
+                "Simplicity is the soul of efficiency."
+            </p>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <div id="quoteAuthor" class="text-xs font-extrabold text-teal-300 flex items-center gap-1.5">
+                <i class="ti ti-user-check text-sm"></i>
+                <span>— Austin Freeman</span>
+            </div>
+            <span id="quoteCategory" class="text-[11px] font-mono text-slate-400 bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">
+                tech
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add New Quote -->
+<div id="addQuoteModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/15 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl relative space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xl">
+                    <i class="ti ti-quote"></i>
+                </div>
+                <h3 class="font-['Outfit'] text-xl font-bold text-white">{{ _('Add New Quote') if _ else 'Add New Quote' }}</h3>
+            </div>
+            <button type="button" onclick="closeAddQuoteModal()" class="text-slate-400 hover:text-white text-xl font-bold p-1 cursor-pointer">&times;</button>
+        </div>
+
+        <form id="addQuoteForm" onsubmit="submitNewQuote(event)" class="space-y-4">
+            <div>
+                <label for="newQuoteText" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <i class="ti ti-quote text-emerald-400 text-sm"></i>
+                    {{ _('Quote Content') if _ else 'Quote Content' }}
+                </label>
+                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') if _ else 'Enter quote text...' }}" class="w-full px-4 py-3 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="newQuoteAuthor" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i class="ti ti-user text-emerald-400 text-sm"></i>
+                        {{ _('Author') if _ else 'Author' }}
+                    </label>
+                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') if _ else 'Author name...' }}" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500">
+                </div>
+
+                <div>
+                    <label for="newQuoteCategory" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i class="ti ti-tag text-emerald-400 text-sm"></i>
+                        {{ _('Category') if _ else 'Category' }}
+                    </label>
+                    <select id="newQuoteCategory" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 cursor-pointer">
+                        <option value="tech">Tech</option>
+                        <option value="zen" selected>Zen</option>
+                        <option value="wisdom">Wisdom</option>
+                        <option value="motivation">Motivation</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="addQuoteAlert" class="hidden p-3 rounded-xl text-xs font-semibold transition-all"></div>
+
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+                <button type="button" onclick="closeAddQuoteModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer">
+                    {{ _('Cancel') if _ else 'Cancel' }}
+                </button>
+                <button type="submit" id="btnSubmitNewQuote" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                    <i class="ti ti-device-floppy"></i>
+                    <span>{{ _('Save Quote') if _ else 'Save Quote' }}</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    async function fetchNewRandomQuote() {
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const quoteCategory = document.getElementById('quoteCategory');
+        const spinner = document.getElementById('quoteSpinner');
+        const token = localStorage.getItem('zenshop_token');
+
+        if (spinner) spinner.classList.add('animate-spin');
+
+        try {
+            const res = await fetch('/api/v1/plugins/random-quotes/quote', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                if (quoteText) quoteText.textContent = `"${data.quote}"`;
+                if (quoteAuthor) quoteAuthor.innerHTML = `<i class="ti ti-user-check text-sm"></i> <span>— ${data.author}</span>`;
+                if (quoteCategory) quoteCategory.textContent = data.category;
+            }
+        } catch (err) {
+            console.error('Error fetching random quote:', err);
+        } finally {
+            if (spinner) {
+                setTimeout(() => spinner.classList.remove('animate-spin'), 300);
+            }
+        }
+    }
+
+    function openAddQuoteModal() {
+        const modal = document.getElementById('addQuoteModal');
+        const alertEl = document.getElementById('addQuoteAlert');
+        if (modal) modal.classList.remove('hidden');
+        if (alertEl) alertEl.classList.add('hidden');
+    }
+
+    function closeAddQuoteModal() {
+        const modal = document.getElementById('addQuoteModal');
+        const form = document.getElementById('addQuoteForm');
+        if (modal) modal.classList.add('hidden');
+        if (form) form.reset();
+    }
+
+    async function submitNewQuote(event) {
+        event.preventDefault();
+        const text = document.getElementById('newQuoteText').value.trim();
+        const author = document.getElementById('newQuoteAuthor').value.trim();
+        const category = document.getElementById('newQuoteCategory').value;
+        const btnSubmit = document.getElementById('btnSubmitNewQuote');
+        const alertEl = document.getElementById('addQuoteAlert');
+        const token = localStorage.getItem('zenshop_token');
+
+        if (!text || !author) return;
+
+        if (btnSubmit) btnSubmit.disabled = true;
+
+        try {
+            const res = await fetch('/api/v1/plugins/random-quotes/quotes', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ quote: text, author, category })
+            });
+
+            if (res.status === 401 && typeof handleAuthError === 'function') {
+                handleAuthError('expired');
+                return;
+            }
+
+            const data = await res.json();
+            if (res.ok) {
+                if (alertEl) {
+                    alertEl.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-2';
+                    alertEl.innerHTML = `<i class="ti ti-circle-check text-base"></i> <span>Quote created successfully!</span>`;
+                    alertEl.classList.remove('hidden');
+                }
+
+                // Display newly added quote immediately
+                const quoteText = document.getElementById('quoteText');
+                const quoteAuthor = document.getElementById('quoteAuthor');
+                const quoteCategory = document.getElementById('quoteCategory');
+                if (quoteText) quoteText.textContent = `"${data.quote}"`;
+                if (quoteAuthor) quoteAuthor.innerHTML = `<i class="ti ti-user-check text-sm"></i> <span>— ${data.author}</span>`;
+                if (quoteCategory) quoteCategory.textContent = data.category;
+
+                setTimeout(() => {
+                    closeAddQuoteModal();
+                }, 800);
+            } else {
+                throw new Error(data.detail || 'Failed to add new quote.');
+            }
+        } catch (err) {
+            if (alertEl) {
+                alertEl.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center gap-2';
+                alertEl.innerHTML = `<i class="ti ti-alert-circle text-base"></i> <span>${err.message || 'Error adding quote.'}</span>`;
+                alertEl.classList.remove('hidden');
+            }
+        } finally {
+            if (btnSubmit) btnSubmit.disabled = false;
+        }
+    }
+
+    // Load initial random quote on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchNewRandomQuote();
+    });
+</script>
