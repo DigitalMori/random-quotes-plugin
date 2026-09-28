@@ -72,7 +72,7 @@ class RandomQuotesPlugin(BasePlugin):
                             </div>
                         </div>
                     """,
-                    "attributes": {"class": "fa fa-quote-right"},
+                    "attributes": {"class": "gjs-block-custom"},
                 },
             }
         ]
