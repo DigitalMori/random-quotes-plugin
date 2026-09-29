@@ -1,3 +1,4 @@
+from app.core.i18n import N_
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter
 from sqlalchemy.orm import Session
@@ -17,8 +18,8 @@ class RandomQuotesPlugin(BasePlugin):
 
     def get_permissions(self) -> List[Dict[str, str]]:
         return [
-            {"code": "quotes:read", "description": "View random quotes widget on dashboard"},
-            {"code": "quotes:manage", "description": "Manage and add new quotes to system"},
+            {"code": "quotes:read", "description": N_("View random quotes widget on dashboard")},
+            {"code": "quotes:manage", "description": N_("Manage and add new quotes to system")},
         ]
 
     def get_models(self) -> List[Any]:
@@ -31,7 +32,7 @@ class RandomQuotesPlugin(BasePlugin):
         return [
             {
                 "id": "random_quotes_widget",
-                "title": "Quote of the Day",
+                "title": N_("Quote of the Day"),
                 "template": "random_quotes/templates/dashboard_widget.jinja2",
                 "permission": "quotes:read",
             }
@@ -41,10 +42,10 @@ class RandomQuotesPlugin(BasePlugin):
         return [
             {
                 "key": "quotes_auto_refresh_seconds",
-                "label": "Quotes Auto-Refresh Interval (Seconds)",
+                "label": N_("Quotes Auto-Refresh Interval (Seconds)"),
                 "type": "number",
                 "default": 30,
-                "description": "Interval in seconds to auto-rotate random quotes on the storefront.",
+                "description": N_("Interval in seconds to auto-rotate random quotes on the storefront."),
             }
         ]
 
@@ -54,12 +55,12 @@ class RandomQuotesPlugin(BasePlugin):
                 "type": "plugin_widget",
                 "plugin_id": "random_quotes",
                 "widget_id": "random_quotes_widget",
-                "title": "Random Quotes Widget",
-                "description": "Displays inspirational e-commerce & tech quote of the day",
+                "title": N_("Random Quotes Widget"),
+                "description": N_("Displays inspirational e-commerce & tech quote of the day"),
                 "icon": "ti ti-quote",
                 "grapesjs_block": {
                     "id": "zenshop-plugin-quotes",
-                    "label": "Random Quotes",
+                    "label": N_("Random Quotes"),
                     "category": "ZenShop Widgets",
                     "content": """
                         <div class="bg-slate-900/90 border border-purple-500/30 rounded-3xl p-8 shadow-xl space-y-4 my-8 zenshop-dynamic-widget" data-widget="plugin-widget" data-zenshop-widget="plugin-widget" data-plugin="random_quotes">

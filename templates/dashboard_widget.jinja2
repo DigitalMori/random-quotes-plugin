@@ -9,10 +9,10 @@
             </div>
             <div>
                 <h2 class="font-['Outfit'] text-xl font-bold text-white flex items-center gap-2">
-                    {{ _('Quote of the Day') if _ else 'Quote of the Day' }}
+                    {{ _('Quote of the Day') }}
                     <span class="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">Plugin</span>
                 </h2>
-                <p class="text-xs text-slate-400">{{ _('Inspiration and wisdom from the Random Quotes plugin') if _ else 'Inspiration and wisdom from the Random Quotes plugin' }}</p>
+                <p class="text-xs text-slate-400">{{ _('Inspiration and wisdom from the Random Quotes plugin') }}</p>
             </div>
         </div>
 
@@ -20,13 +20,13 @@
             <!-- Button: Next Random Quote -->
             <button type="button" onclick="fetchNewRandomQuote()" id="btnRefreshQuote" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-white/10 text-teal-300 hover:text-teal-200 text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
                 <i id="quoteSpinner" class="ti ti-refresh text-sm transition-transform duration-500"></i>
-                <span>{{ _('Next Quote') if _ else 'Next Quote' }}</span>
+                <span>{{ _('Next Quote') }}</span>
             </button>
 
             <!-- Button: Add New Quote (RBAC Protected) -->
             <button type="button" onclick="openAddQuoteModal()" data-permission="quotes:manage" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs cursor-pointer transition-all active:scale-95 shadow-md flex items-center gap-1.5 shrink-0">
                 <i class="ti ti-plus text-sm"></i>
-                <span>{{ _('Add Quote') if _ else 'Add Quote' }}</span>
+                <span>{{ _('Add Quote') }}</span>
             </button>
         </div>
     </div>
@@ -45,7 +45,7 @@
                 <span>— Austin Freeman</span>
             </div>
             <span id="quoteCategory" class="text-[11px] font-mono text-slate-400 bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">
-                tech
+                {{ _('Tech') }}
             </span>
         </div>
     </div>
@@ -59,7 +59,7 @@
                 <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xl">
                     <i class="ti ti-quote"></i>
                 </div>
-                <h3 class="font-['Outfit'] text-xl font-bold text-white">{{ _('Add New Quote') if _ else 'Add New Quote' }}</h3>
+                <h3 class="font-['Outfit'] text-xl font-bold text-white">{{ _('Add New Quote') }}</h3>
             </div>
             <button type="button" onclick="closeAddQuoteModal()" class="text-slate-400 hover:text-white text-xl font-bold p-1 cursor-pointer">&times;</button>
         </div>
@@ -68,30 +68,30 @@
             <div>
                 <label for="newQuoteText" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                     <i class="ti ti-quote text-emerald-400 text-sm"></i>
-                    {{ _('Quote Content') if _ else 'Quote Content' }}
+                    {{ _('Quote Content') }}
                 </label>
-                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') if _ else 'Enter quote text...' }}" class="w-full px-4 py-3 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500"></textarea>
+                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') }}" class="w-full px-4 py-3 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500"></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="newQuoteAuthor" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                         <i class="ti ti-user text-emerald-400 text-sm"></i>
-                        {{ _('Author') if _ else 'Author' }}
+                        {{ _('Author') }}
                     </label>
-                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') if _ else 'Author name...' }}" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500">
+                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') }}" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500">
                 </div>
 
                 <div>
                     <label for="newQuoteCategory" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                         <i class="ti ti-tag text-emerald-400 text-sm"></i>
-                        {{ _('Category') if _ else 'Category' }}
+                        {{ _('Category') }}
                     </label>
                     <select id="newQuoteCategory" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 cursor-pointer">
-                        <option value="tech">Tech</option>
+                        <option value="tech">{{ _('Tech') }}</option>
                         <option value="zen" selected>Zen</option>
-                        <option value="wisdom">Wisdom</option>
-                        <option value="motivation">Motivation</option>
+                        <option value="wisdom">{{ _('Wisdom') }}</option>
+                        <option value="motivation">{{ _('Motivation') }}</option>
                     </select>
                 </div>
             </div>
@@ -100,11 +100,11 @@
 
             <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
                 <button type="button" onclick="closeAddQuoteModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer">
-                    {{ _('Cancel') if _ else 'Cancel' }}
+                    {{ _('Cancel') }}
                 </button>
                 <button type="submit" id="btnSubmitNewQuote" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
                     <i class="ti ti-device-floppy"></i>
-                    <span>{{ _('Save Quote') if _ else 'Save Quote' }}</span>
+                    <span>{{ _('Save Quote') }}</span>
                 </button>
             </div>
         </form>
@@ -146,14 +146,14 @@
     function openAddQuoteModal() {
         const modal = document.getElementById('addQuoteModal');
         const alertEl = document.getElementById('addQuoteAlert');
-        if (modal) modal.classList.remove('hidden');
-        if (alertEl) alertEl.classList.add('hidden');
+        if (modal) modal.classList.remove({{ _('Hidden') | tojson }});
+        if (alertEl) alertEl.classList.add({{ _('Hidden') | tojson }});
     }
 
     function closeAddQuoteModal() {
         const modal = document.getElementById('addQuoteModal');
         const form = document.getElementById('addQuoteForm');
-        if (modal) modal.classList.add('hidden');
+        if (modal) modal.classList.add({{ _('Hidden') | tojson }});
         if (form) form.reset();
     }
 
@@ -189,8 +189,8 @@
             if (res.ok) {
                 if (alertEl) {
                     alertEl.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-2';
-                    alertEl.innerHTML = `<i class="ti ti-circle-check text-base"></i> <span>Quote created successfully!</span>`;
-                    alertEl.classList.remove('hidden');
+                    alertEl.innerHTML = `<i class="ti ti-circle-check text-base"></i> <span>${ {{ _('Quote created successfully!') | tojson }} }</span>`;
+                    alertEl.classList.remove({{ _('Hidden') | tojson }});
                 }
 
                 // Display newly added quote immediately
@@ -205,13 +205,13 @@
                     closeAddQuoteModal();
                 }, 800);
             } else {
-                throw new Error(data.detail || 'Failed to add new quote.');
+                throw new Error(translateApiError(data.detail) || {{ _('Failed to add new quote.') | tojson }});
             }
         } catch (err) {
             if (alertEl) {
                 alertEl.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center gap-2';
-                alertEl.innerHTML = `<i class="ti ti-alert-circle text-base"></i> <span>${err.message || 'Error adding quote.'}</span>`;
-                alertEl.classList.remove('hidden');
+                alertEl.innerHTML = `<i class="ti ti-alert-circle text-base"></i> <span>${err.message || {{ _('Error adding quote.') | tojson }}}</span>`;
+                alertEl.classList.remove({{ _('Hidden') | tojson }});
             }
         } finally {
             if (btnSubmit) btnSubmit.disabled = false;
