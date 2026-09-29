@@ -1,50 +1,46 @@
 <!-- Random Quotes Plugin Dashboard Widget -->
-<div id="pluginRandomQuotesWidget" class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-xl relative overflow-hidden group hover:border-teal-500/30 transition-all duration-300">
-    <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none group-hover:bg-teal-500/20 transition-all duration-500"></div>
-
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5 relative z-10">
+<div id="pluginRandomQuotesWidget" class="relative bg-slate-900/60 border border-white/10 p-6 sm:p-8 backdrop-blur-xl flex flex-col gap-6 transition-colors">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
         <div class="flex items-center gap-3">
-            <div class="p-3 bg-teal-500/10 border border-teal-500/20 rounded-2xl text-teal-400 text-xl shadow-sm">
-                <i class="ti ti-quote"></i>
-            </div>
+            <i class="ti ti-quote text-2xl sm:text-3xl text-white shrink-0"></i>
             <div>
                 <h2 class="font-['Outfit'] text-xl font-bold text-white flex items-center gap-2">
                     {{ _('Quote of the Day') }}
-                    <span class="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">Plugin</span>
+                    <span class="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Plugin</span>
                 </h2>
-                <p class="text-xs text-slate-400">{{ _('Inspiration and wisdom from the Random Quotes plugin') }}</p>
+                <p class="text-xs text-slate-400 mt-0.5">{{ _('Inspiration and wisdom from the Random Quotes plugin') }}</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
             <!-- Button: Next Random Quote -->
-            <button type="button" onclick="fetchNewRandomQuote()" id="btnRefreshQuote" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-white/10 text-teal-300 hover:text-teal-200 text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+            <button type="button" onclick="fetchNewRandomQuote()" id="btnRefreshQuote" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1.5 active:scale-95">
                 <i id="quoteSpinner" class="ti ti-refresh text-sm transition-transform duration-500"></i>
                 <span>{{ _('Next Quote') }}</span>
             </button>
 
             <!-- Button: Add New Quote (RBAC Protected) -->
-            <button type="button" onclick="openAddQuoteModal()" data-permission="quotes:manage" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs cursor-pointer transition-all active:scale-95 shadow-md flex items-center gap-1.5 shrink-0">
-                <i class="ti ti-plus text-sm"></i>
+            <button type="button" onclick="openAddQuoteModal()" data-permission="quotes:manage" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs cursor-pointer transition-all active:scale-95 flex items-center gap-1.5 shrink-0">
+                <i class="ti ti-plus text-sm font-bold"></i>
                 <span>{{ _('Add Quote') }}</span>
             </button>
         </div>
     </div>
 
     <!-- Quote Card -->
-    <div class="bg-slate-800/40 border border-white/5 rounded-2xl p-6 relative z-10 flex flex-col gap-3 transition-all">
+    <div class="bg-slate-800/40 border border-white/10 p-6 flex flex-col gap-3 transition-all">
         <div class="flex items-start gap-3">
-            <i class="ti ti-quote text-3xl text-teal-400/40 shrink-0 select-none"></i>
+            <i class="ti ti-quote text-3xl text-emerald-400/50 shrink-0 select-none"></i>
             <p id="quoteText" class="text-slate-200 font-sans text-base leading-relaxed italic font-medium">
                 "Simplicity is the soul of efficiency."
             </p>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-white/5">
-            <div id="quoteAuthor" class="text-xs font-extrabold text-teal-300 flex items-center gap-1.5">
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <div id="quoteAuthor" class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
                 <i class="ti ti-user-check text-sm"></i>
                 <span>— Austin Freeman</span>
             </div>
-            <span id="quoteCategory" class="text-[11px] font-mono text-slate-400 bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">
+            <span id="quoteCategory" class="text-[11px] font-mono text-slate-300 bg-slate-800 px-2.5 py-1 border border-white/10 uppercase tracking-wider">
                 {{ _('Tech') }}
             </span>
         </div>
@@ -53,12 +49,10 @@
 
 <!-- Modal: Add New Quote -->
 <div id="addQuoteModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-white/15 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl relative space-y-6">
+    <div class="bg-slate-900 border border-white/10 p-6 md:p-8 max-w-lg w-full relative space-y-6">
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
             <div class="flex items-center gap-3">
-                <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xl">
-                    <i class="ti ti-quote"></i>
-                </div>
+                <i class="ti ti-quote text-2xl text-white"></i>
                 <h3 class="font-['Outfit'] text-xl font-bold text-white">{{ _('Add New Quote') }}</h3>
             </div>
             <button type="button" onclick="closeAddQuoteModal()" class="text-slate-400 hover:text-white text-xl font-bold p-1 cursor-pointer">&times;</button>
@@ -70,7 +64,7 @@
                     <i class="ti ti-quote text-emerald-400 text-sm"></i>
                     {{ _('Quote Content') }}
                 </label>
-                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') }}" class="w-full px-4 py-3 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500"></textarea>
+                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') }}" class="w-full px-4 py-3 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-teal-500/50 transition-colors placeholder:text-slate-500 resize-none"></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -79,7 +73,7 @@
                         <i class="ti ti-user text-emerald-400 text-sm"></i>
                         {{ _('Author') }}
                     </label>
-                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') }}" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-500">
+                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') }}" class="w-full px-4 py-2.5 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-teal-500/50 transition-colors placeholder:text-slate-500">
                 </div>
 
                 <div>
@@ -87,7 +81,7 @@
                         <i class="ti ti-tag text-emerald-400 text-sm"></i>
                         {{ _('Category') }}
                     </label>
-                    <select id="newQuoteCategory" class="w-full px-4 py-2.5 bg-slate-950/60 border border-white/15 rounded-xl text-white text-xs outline-none focus:border-emerald-500 cursor-pointer">
+                    <select id="newQuoteCategory" class="w-full px-4 py-2.5 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-teal-500/50 cursor-pointer">
                         <option value="tech">{{ _('Tech') }}</option>
                         <option value="zen" selected>Zen</option>
                         <option value="wisdom">{{ _('Wisdom') }}</option>
@@ -96,13 +90,13 @@
                 </div>
             </div>
 
-            <div id="addQuoteAlert" class="hidden p-3 rounded-xl text-xs font-semibold transition-all"></div>
+            <div id="addQuoteAlert" class="hidden p-3 border text-xs font-semibold transition-all"></div>
 
             <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
-                <button type="button" onclick="closeAddQuoteModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer">
+                <button type="button" onclick="closeAddQuoteModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 font-semibold text-xs transition-colors cursor-pointer">
                     {{ _('Cancel') }}
                 </button>
-                <button type="submit" id="btnSubmitNewQuote" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                <button type="submit" id="btnSubmitNewQuote" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
                     <i class="ti ti-device-floppy"></i>
                     <span>{{ _('Save Quote') }}</span>
                 </button>
@@ -146,14 +140,14 @@
     function openAddQuoteModal() {
         const modal = document.getElementById('addQuoteModal');
         const alertEl = document.getElementById('addQuoteAlert');
-        if (modal) modal.classList.remove({{ _('Hidden') | tojson }});
-        if (alertEl) alertEl.classList.add({{ _('Hidden') | tojson }});
+        if (modal) modal.classList.remove('hidden');
+        if (alertEl) alertEl.classList.add('hidden');
     }
 
     function closeAddQuoteModal() {
         const modal = document.getElementById('addQuoteModal');
         const form = document.getElementById('addQuoteForm');
-        if (modal) modal.classList.add({{ _('Hidden') | tojson }});
+        if (modal) modal.classList.add('hidden');
         if (form) form.reset();
     }
 
@@ -188,9 +182,9 @@
             const data = await res.json();
             if (res.ok) {
                 if (alertEl) {
-                    alertEl.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-2';
+                    alertEl.className = 'p-3 border text-xs font-semibold bg-emerald-500/15 border-emerald-500/30 text-emerald-300 flex items-center gap-2';
                     alertEl.innerHTML = `<i class="ti ti-circle-check text-base"></i> <span>${ {{ _('Quote created successfully!') | tojson }} }</span>`;
-                    alertEl.classList.remove({{ _('Hidden') | tojson }});
+                    alertEl.classList.remove('hidden');
                 }
 
                 // Display newly added quote immediately
@@ -209,9 +203,9 @@
             }
         } catch (err) {
             if (alertEl) {
-                alertEl.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center gap-2';
+                alertEl.className = 'p-3 border text-xs font-semibold bg-rose-500/15 border-rose-500/30 text-rose-300 flex items-center gap-2';
                 alertEl.innerHTML = `<i class="ti ti-alert-circle text-base"></i> <span>${err.message || {{ _('Error adding quote.') | tojson }}}</span>`;
-                alertEl.classList.remove({{ _('Hidden') | tojson }});
+                alertEl.classList.remove('hidden');
             }
         } finally {
             if (btnSubmit) btnSubmit.disabled = false;
