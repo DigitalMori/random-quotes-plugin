@@ -111,15 +111,17 @@
         const quoteAuthor = document.getElementById('quoteAuthor');
         const quoteCategory = document.getElementById('quoteCategory');
         const spinner = document.getElementById('quoteSpinner');
-        const token = localStorage.getItem('zenshop_token');
+        const token = localStorage.getItem('zenshop_backoffice_token') || localStorage.getItem('zenshop_token');
 
         if (spinner) spinner.classList.add('animate-spin');
 
         try {
+            const headers = {};
+            if (token && token !== 'null' && token !== 'undefined') {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
             const res = await fetch('/api/v1/plugins/random-quotes/quote', {
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
+                headers: headers
             });
 
             if (res.ok) {
@@ -158,19 +160,20 @@
         const category = document.getElementById('newQuoteCategory').value;
         const btnSubmit = document.getElementById('btnSubmitNewQuote');
         const alertEl = document.getElementById('addQuoteAlert');
-        const token = localStorage.getItem('zenshop_token');
+        const token = localStorage.getItem('zenshop_backoffice_token') || localStorage.getItem('zenshop_token');
 
         if (!text || !author) return;
 
         if (btnSubmit) btnSubmit.disabled = true;
 
         try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (token && token !== 'null' && token !== 'undefined') {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
             const res = await fetch('/api/v1/plugins/random-quotes/quotes', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
+                headers: headers,
                 body: JSON.stringify({ quote: text, author, category })
             });
 
