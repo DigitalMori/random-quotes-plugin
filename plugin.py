@@ -63,9 +63,9 @@ class RandomQuotesPlugin(BasePlugin):
                     "label": N_("Random Quotes"),
                     "category": "ZenShop Widgets",
                     "content": """
-                        <div class="bg-slate-900/90 border border-purple-500/30 p-8 space-y-4 my-8 zenshop-dynamic-widget" data-widget="plugin-widget" data-zenshop-widget="plugin-widget" data-plugin="random_quotes">
-                            <div class="text-purple-300 font-bold flex items-center gap-2 mb-4 justify-center">
-                                <i class="ti ti-puzzle text-xl text-purple-400"></i>
+                        <div class="bg-slate-900/90 border border-white/10 p-8 space-y-4 my-8 zenshop-dynamic-widget" data-widget="plugin-widget" data-zenshop-widget="plugin-widget" data-plugin="random_quotes">
+                            <div class="text-white font-bold flex items-center gap-2 mb-4 justify-center">
+                                <i class="ti ti-puzzle text-xl text-slate-400"></i>
                                 Random Quote of the Day
                             </div>
                             <div class="p-6 bg-slate-950/60 border border-white/5 text-slate-300 text-center text-sm italic zenshop-quote-content">

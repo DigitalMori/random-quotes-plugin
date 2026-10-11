@@ -30,14 +30,14 @@
     <!-- Quote Card -->
     <div class="bg-slate-800/40 border border-white/10 p-6 flex flex-col gap-3 transition-all">
         <div class="flex items-start gap-3">
-            <i class="ti ti-quote text-3xl text-emerald-400/50 shrink-0 select-none"></i>
+            <i class="ti ti-quote text-3xl text-slate-500/50 shrink-0 select-none"></i>
             <p id="quoteText" class="text-slate-200 font-sans text-base leading-relaxed italic font-medium">
                 "Simplicity is the soul of efficiency."
             </p>
         </div>
         <div class="flex items-center justify-between pt-3 border-t border-white/10">
-            <div id="quoteAuthor" class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
-                <i class="ti ti-user-check text-sm"></i>
+            <div id="quoteAuthor" class="text-xs font-extrabold text-slate-300 flex items-center gap-1.5">
+                <i class="ti ti-user-check text-sm text-slate-400"></i>
                 <span>— Austin Freeman</span>
             </div>
             <span id="quoteCategory" class="text-[11px] font-mono text-slate-300 bg-slate-800 px-2.5 py-1 border border-white/10 uppercase tracking-wider">
@@ -61,27 +61,27 @@
         <form id="addQuoteForm" onsubmit="submitNewQuote(event)" class="space-y-4">
             <div>
                 <label for="newQuoteText" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                    <i class="ti ti-quote text-emerald-400 text-sm"></i>
+                    <i class="ti ti-quote text-slate-400 text-sm"></i>
                     {{ _('Quote Content') }}
                 </label>
-                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') }}" class="w-full px-4 py-3 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-teal-500/50 transition-colors placeholder:text-slate-500 resize-none"></textarea>
+                <textarea id="newQuoteText" rows="3" required placeholder="{{ _('Enter quote text...') }}" class="w-full px-4 py-3 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-white/30 transition-colors placeholder:text-slate-500 resize-none"></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="newQuoteAuthor" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                        <i class="ti ti-user text-emerald-400 text-sm"></i>
+                        <i class="ti ti-user text-slate-400 text-sm"></i>
                         {{ _('Author') }}
                     </label>
-                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') }}" class="w-full px-4 py-2.5 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-teal-500/50 transition-colors placeholder:text-slate-500">
+                    <input type="text" id="newQuoteAuthor" required placeholder="{{ _('Author name...') }}" class="w-full px-4 py-2.5 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-white/30 transition-colors placeholder:text-slate-500">
                 </div>
 
                 <div>
                     <label for="newQuoteCategory" class="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                        <i class="ti ti-tag text-emerald-400 text-sm"></i>
+                        <i class="ti ti-tag text-slate-400 text-sm"></i>
                         {{ _('Category') }}
                     </label>
-                    <select id="newQuoteCategory" class="w-full px-4 py-2.5 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-teal-500/50 cursor-pointer">
+                    <select id="newQuoteCategory" class="w-full px-4 py-2.5 bg-slate-800 border border-white/10 text-white text-xs outline-none focus:border-white/30 cursor-pointer">
                         <option value="tech">{{ _('Tech') }}</option>
                         <option value="zen" selected>Zen</option>
                         <option value="wisdom">{{ _('Wisdom') }}</option>
