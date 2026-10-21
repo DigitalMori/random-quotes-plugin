@@ -127,7 +127,16 @@
             if (res.ok) {
                 const data = await res.json();
                 if (quoteText) quoteText.textContent = `"${data.quote}"`;
-                if (quoteAuthor) quoteAuthor.innerHTML = `<i class="ti ti-user-check text-sm"></i> <span>— ${data.author}</span>`;
+                if (quoteAuthor) {
+                    quoteAuthor.textContent = '';
+                    const icon = document.createElement('i');
+                    icon.className = 'ti ti-user-check text-sm';
+                    const span = document.createElement('span');
+                    span.textContent = `— ${data.author}`;
+                    quoteAuthor.appendChild(icon);
+                    quoteAuthor.appendChild(document.createTextNode(' '));
+                    quoteAuthor.appendChild(span);
+                }
                 if (quoteCategory) quoteCategory.textContent = data.category;
             }
         } catch (err) {
@@ -195,7 +204,16 @@
                 const quoteAuthor = document.getElementById('quoteAuthor');
                 const quoteCategory = document.getElementById('quoteCategory');
                 if (quoteText) quoteText.textContent = `"${data.quote}"`;
-                if (quoteAuthor) quoteAuthor.innerHTML = `<i class="ti ti-user-check text-sm"></i> <span>— ${data.author}</span>`;
+                if (quoteAuthor) {
+                    quoteAuthor.textContent = '';
+                    const icon = document.createElement('i');
+                    icon.className = 'ti ti-user-check text-sm';
+                    const span = document.createElement('span');
+                    span.textContent = `— ${data.author}`;
+                    quoteAuthor.appendChild(icon);
+                    quoteAuthor.appendChild(document.createTextNode(' '));
+                    quoteAuthor.appendChild(span);
+                }
                 if (quoteCategory) quoteCategory.textContent = data.category;
 
                 setTimeout(() => {
@@ -207,7 +225,13 @@
         } catch (err) {
             if (alertEl) {
                 alertEl.className = 'p-3 border text-xs font-semibold bg-rose-500/15 border-rose-500/30 text-rose-300 flex items-center gap-2';
-                alertEl.innerHTML = `<i class="ti ti-alert-circle text-base"></i> <span>${err.message || {{ _('Error adding quote.') | tojson }}}</span>`;
+                alertEl.textContent = '';
+                const icon = document.createElement('i');
+                icon.className = 'ti ti-alert-circle text-base';
+                const span = document.createElement('span');
+                span.textContent = err.message || {{ _('Error adding quote.') | tojson }};
+                alertEl.appendChild(icon);
+                alertEl.appendChild(span);
                 alertEl.classList.remove('hidden');
             }
         } finally {
