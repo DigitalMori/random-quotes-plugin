@@ -52,7 +52,7 @@ def seed_initial_quotes_if_empty(db: Session):
 @router.get("/quote", response_model=QuoteResponse, summary="Get a random quote")
 def get_random_quote(
     db: Session = Depends(get_db),
-    current_user: UserInternal = Depends(get_current_user),
+    current_user: UserInternal = Depends(require_permission("quotes:read")),
 ):
     """Return a single random quote from database."""
     seed_initial_quotes_if_empty(db)
@@ -71,7 +71,7 @@ def get_random_quote(
 @router.get("/quotes", response_model=List[QuoteResponse], summary="List all quotes")
 def list_quotes(
     db: Session = Depends(get_db),
-    current_user: UserInternal = Depends(get_current_user),
+    current_user: UserInternal = Depends(require_permission("quotes:read")),
 ):
     """Return list of all registered quotes."""
     seed_initial_quotes_if_empty(db)
