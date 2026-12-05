@@ -4,6 +4,8 @@ Run from a ZenShop checkout (it needs ZenShop's conftest and database fixtures):
 install the plugin as app/plugins/random_quotes, copy this file into ZenShop/tests/ and run pytest.
 """
 
+import inspect
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -76,7 +78,7 @@ def test_self_contained_plugin_widget_and_grapesjs_block():
     assert widget_template == "random_quotes/templates/dashboard_widget.jinja2"
 
     # 2. Template file exists inside app/plugins/random_quotes/templates/
-    plugin_dir = Path(__file__).resolve().parent.parent / "app" / "plugins"
+    plugin_dir = Path(inspect.getfile(type(plugin))).resolve().parent.parent
     template_file = plugin_dir / widget_template
     assert template_file.exists()
 
