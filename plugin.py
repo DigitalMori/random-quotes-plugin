@@ -3,6 +3,7 @@ from typing import List, Dict, Any, Optional
 from fastapi import APIRouter
 from sqlalchemy.orm import Session
 from app.core.plugins import BasePlugin
+from app.plugins.random_quotes.config import DEFAULT_REFRESH_SECONDS, REFRESH_KEY
 from app.plugins.random_quotes.models import QuoteORM
 from app.plugins.random_quotes.router import router as quotes_api_router, seed_initial_quotes_if_empty
 
@@ -12,7 +13,7 @@ class RandomQuotesPlugin(BasePlugin):
 
     id = "random_quotes"
     name = "Random Quotes"
-    version = "1.0.0"
+    version = "1.1.0"
     description = "Integrates a dynamic widget with random motivational and technical quotes into the Dashboard."
     author = "ZenShop Core Team"
 
@@ -41,11 +42,11 @@ class RandomQuotesPlugin(BasePlugin):
     def get_extra_settings_schema(self) -> List[Dict[str, Any]]:
         return [
             {
-                "key": "quotes_auto_refresh_seconds",
+                "key": REFRESH_KEY,
                 "label": N_("Quotes Auto-Refresh Interval (Seconds)"),
                 "type": "number",
-                "default": 30,
-                "description": N_("Interval in seconds to auto-rotate random quotes on the storefront."),
+                "default": DEFAULT_REFRESH_SECONDS,
+                "description": N_("Interval in seconds to rotate the quotes of the dashboard widget (minimum 5, 0 turns it off)."),
             }
         ]
 

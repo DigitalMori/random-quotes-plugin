@@ -231,8 +231,24 @@
         }
     }
 
-    // Load initial random quote on page load
+    async function startQuoteRotation() {
+        try {
+            const res = await fetch('/api/v1/plugins/random-quotes/config');
+            if (!res.ok) return;
+            const { auto_refresh_seconds: seconds } = await res.json();
+            if (!seconds) return;
+            setInterval(() => {
+                // No requests from background tabs.
+                if (!document.hidden) fetchNewRandomQuote();
+            }, seconds * 1000);
+        } catch (err) {
+            console.error('Error reading the quotes settings:', err);
+        }
+    }
+
+    // Load initial random quote on page load, then rotate
     document.addEventListener('DOMContentLoaded', () => {
         fetchNewRandomQuote();
+        startQuoteRotation();
     });
 </script>

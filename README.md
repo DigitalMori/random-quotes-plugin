@@ -6,7 +6,7 @@ An example plugin for [ZenShop](https://github.com/DigitalMori/ZenShop): a quote
 
 - Dashboard widget **Quote of the Day** and a layout editor block.
 - Sample quotes are added when the plugin is enabled and the table is empty.
-- Setting **Quotes Auto-Refresh Interval (Seconds)**, default 30. It is declared as an example of a plugin setting; the plugin code does not read it yet.
+- Setting **Quotes Auto-Refresh Interval (Seconds)**, default 30. The widget shows a new quote at this interval (minimum 5, 0 turns it off); background tabs are skipped.
 
 ## API
 
@@ -14,6 +14,7 @@ Under `/api/v1/plugins/random-quotes`:
 
 | Endpoint | Permission | Purpose |
 |---|---|---|
+| `GET /config` | `quotes:read` | Rotation interval of the widget. |
 | `GET /quote` | `quotes:read` | One random quote. |
 | `GET /quotes` | `quotes:read` | All quotes. |
 | `POST /quotes` | `quotes:manage` | Add a quote: `quote`, `author`, `category` (default `zen`). |
@@ -22,6 +23,7 @@ Under `/api/v1/plugins/random-quotes`:
 
 | File | Role |
 |---|---|
+| `config.py` | Reading of the plugin settings |
 | `plugin.py` | Metadata and the hooks used by the core |
 | `models.py` | Table `plugin_random_quotes` |
 | `service.py` | Repository and use cases |

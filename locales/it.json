@@ -3,7 +3,7 @@
   "Manage and add new quotes to system": "Gestisci e aggiungi citazioni al sistema",
   "Quote of the Day": "Citazione del giorno",
   "Quotes Auto-Refresh Interval (Seconds)": "Intervallo di aggiornamento automatico delle citazioni (secondi)",
-  "Interval in seconds to auto-rotate random quotes on the storefront.": "Intervallo in secondi per cambiare automaticamente le citazioni nel negozio.",
+  "Interval in seconds to rotate the quotes of the dashboard widget (minimum 5, 0 turns it off).": "Intervallo in secondi per cambiare le citazioni nel widget della Dashboard (minimo 5, 0 per disattivare).",
   "Random Quotes Widget": "Widget citazioni casuali",
   "Displays inspirational e-commerce & tech quote of the day": "Mostra la citazione del giorno su e-commerce e tecnologia",
   "Random Quotes": "Citazioni casuali",
