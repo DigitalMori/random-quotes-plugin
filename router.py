@@ -3,6 +3,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from app.db.session import get_db
+from app.plugins.random_quotes.config import refresh_seconds
+from app.services.store_settings import IStoreSettingsProvider, get_store_settings_provider
 from app.plugins.random_quotes.service import INITIAL_QUOTES, QuoteService, quote_service_for  # noqa: F401
 from app.core.permissions import require_permission
 from app.schemas.user import UserInternal
@@ -34,6 +36,16 @@ def seed_initial_quotes_if_empty(db: Session) -> None:
 
 def _response(q) -> QuoteResponse:
     return QuoteResponse(id=q.id, quote=q.quote, author=q.author, category=q.category)
+
+
+@router.get("/config", summary="Widget settings")
+def get_widget_config(
+    store: IStoreSettingsProvider = Depends(get_store_settings_provider),
+    current_user: UserInternal = Depends(require_permission("quotes:read")),
+):
+    """Seconds between two quotes in the dashboard widget (0: no rotation)."""
+    extra = getattr(store.get_or_create_settings(), "extra_settings", None) or {}
+    return {"auto_refresh_seconds": refresh_seconds(extra)}
 
 
 @router.get("/quote", response_model=QuoteResponse, summary="Get a random quote")
